@@ -210,6 +210,18 @@ CRAN rarely enforces this, but if they do, you can use the following techniques:
   which mimics a `noSuggests` run by CRAN to ensure that you pass a check when
   no suggested packages are installed.
 
+- To try it locally, set the `_R_CHECK_DEPENDS_ONLY_` environment variable to
+  `true` when you run `R CMD check`. Only `Depends` and `Imports` are then
+  available, plus testthat:
+
+  ```sh
+  _R_CHECK_DEPENDS_ONLY_=true R CMD check mypkg_0.1.0.tar.gz
+  ```
+
+  This does not hide packages installed in R's system library (`.Library`),
+  which is where they often are on macOS. If yours are there, the check can
+  pass when it should not.
+
 The `noSuggests` requirement also applies to recursive dependencies. For
 example, if your package uses `sf::read_sf()`, that requires the tibble package,
 but sf only `Suggests` it, so you need to guard against this appropriately in
